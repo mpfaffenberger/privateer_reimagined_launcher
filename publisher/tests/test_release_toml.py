@@ -23,6 +23,10 @@ def shipped(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> set[str]:
         "assets/meshes/ships_wcnews/brdswrdx.npmesh",
         "assets/meshes/planets/sphere.obj",
         "assets/meshes/planets/sphere.npmesh",
+        "assets/cockpits/centurion3d.obj",
+        "assets/cockpits/centurion3d.npmesh",
+        "assets/cockpits/orion3d/cabin.obj",
+        "assets/cockpits/orion3d/cabin.npmesh",
         "assets/debug/forward_axis_marker.npmesh",
         "assets/speech/flight_by_speaker/kroiz/line.mp3",
         "assets/data/fixers.json",
@@ -35,12 +39,21 @@ def shipped(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> set[str]:
 
 
 def test_runtime_mesh_caches_are_left_to_the_game(shipped):
-    """#118: the game rebuilds a .npmesh it thinks is older than its .obj, with new bytes. A
+    """#118, #188: the game rebuilds a .npmesh it thinks is older than its .obj, with new bytes. A
     shipped cache then reads as a modified release file and the launcher re-offers the version
-    that's already installed, again each time another ship's cache is rebuilt."""
-    assert not {p for p in shipped if p.startswith("assets/meshes/") and p.endswith(".npmesh")}
-    assert {"assets/meshes/ships_wcnews/brdswrdx.obj", "assets/meshes/planets/sphere.obj",
-            "assets/meshes/ships_wcnews/brdswrdx.materials.json"} <= shipped
+    that's already installed, again each time another ship or cockpit cache is rebuilt."""
+    assert not {
+        p for p in shipped
+        if (p.startswith("assets/meshes/") or p.startswith("assets/cockpits/"))
+        and p.endswith(".npmesh")
+    }
+    assert {
+        "assets/meshes/ships_wcnews/brdswrdx.obj",
+        "assets/meshes/planets/sphere.obj",
+        "assets/meshes/ships_wcnews/brdswrdx.materials.json",
+        "assets/cockpits/centurion3d.obj",
+        "assets/cockpits/orion3d/cabin.obj",
+    } <= shipped
 
 
 def test_caches_without_a_source_mesh_still_ship(shipped):
