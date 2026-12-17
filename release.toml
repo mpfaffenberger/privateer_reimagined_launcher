@@ -17,6 +17,13 @@ os = "windows"
 from = "${GAME_REPO}/build/new_privateer.exe"
 to = "new_privateer.exe"
 
+# Khronos OpenXR loader loaded at runtime on Windows when VR is enabled (--vr / vr=1).
+# Tracked directly as a plain git blob in the game repo (not Git LFS).
+[[source]]
+os = "windows"
+from = "${GAME_REPO}/third_party/openxr/bin/x64/openxr_loader.dll"
+to = "openxr_loader.dll"
+
 # The same path on every Unix: each build runs on a machine of its own platform.
 [[source]]
 os = ["macos", "linux", "linux-arm64"]

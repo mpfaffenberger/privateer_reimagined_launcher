@@ -18,6 +18,7 @@ def shipped(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> set[str]:
     repo = tmp_path / "new_privateer"
     files = [
         "build/new_privateer.exe",
+        "third_party/openxr/bin/x64/openxr_loader.dll",
         "assets/meshes/ships_wcnews/brdswrdx.obj",
         "assets/meshes/ships_wcnews/brdswrdx.materials.json",
         "assets/meshes/ships_wcnews/brdswrdx.npmesh",
@@ -62,7 +63,7 @@ def test_caches_without_a_source_mesh_still_ship(shipped):
 
 
 def test_the_rest_of_the_release_is_unchanged(shipped):
-    assert {"new_privateer.exe", "assets/data/fixers.json"} <= shipped
+    assert {"new_privateer.exe", "openxr_loader.dll", "assets/data/fixers.json"} <= shipped
     assert not any(p.startswith("assets/speech/flight_by_speaker/") for p in shipped)
 
 
@@ -73,4 +74,4 @@ def test_every_unix_platform_ships_its_binary_and_the_same_assets(shipped, platf
     cfg = config.load(RELEASE_TOML, platform)
     assert cfg.launch == {platform: "new_privateer"}
     files = {dest for _, dest in config.collect(cfg)}
-    assert files == (shipped - {"new_privateer.exe"}) | {"new_privateer"}
+    assert files == (shipped - {"new_privateer.exe", "openxr_loader.dll"}) | {"new_privateer"}
