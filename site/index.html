@@ -3,42 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privateer Reimagined</title>
-  <meta name="description" content="A fan-made reimagining of Wing Commander: Privateer. Trade, fight and smuggle your way across the Gemini Sector.">
+  <title>Privateer Reimagined 1.0</title>
+  <meta name="description" content="Privateer Reimagined 1.0 — a from-scratch reimagining of Wing Commander: Privateer with the complete campaign, eight 3D cockpits, volumetric nebulae, talking portraits, VR and Steam Deck support.">
   <meta name="theme-color" content="#0f141b">
-  <meta property="og:title" content="Privateer Reimagined">
-  <meta property="og:description" content="Trade, fight and smuggle your way across the Gemini Sector.">
-  <meta property="og:image" content="https://privateer-reimagined.com/video/concourses.webp">
+  <meta property="og:title" content="Privateer Reimagined 1.0">
+  <meta property="og:description" content="The complete 1993 Gemini Sector campaign, rebuilt from scratch with eight 3D cockpits, volumetric space, voiced talking portraits, VR and Steam Deck support.">
+  <meta property="og:image" content="https://privateer-reimagined.com/video/hero-1-0.webp">
   <link rel="preload" href="/fonts/archivo-expanded.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <input type="checkbox" id="motion" class="motion-toggle">
+  <label for="motion" class="motion-label"><span class="motion-stop">Stop video</span><span class="motion-play">Play video</span></label>
+
   <header class="hero">
-    <!-- Every base's concourse, animated by the game's own room data and crossfading into the
-         next (tools/concourse_reel.py); poster = frame 0. -->
-    <video class="hero-art" autoplay muted loop playsinline poster="/video/concourses.webp"
-           width="1536" height="1024" role="img" tabindex="-1"
-           aria-label="A slideshow of base concourses: a naval observation deck, a pirate tunnel, farm and refinery domes, Oxford by night, a mining hall, a neon pleasure dome and a shipyard.">
-      <!-- Served from the CDN (R2): Safari needs byte-range (206) replies, which Workers static
-           assets don't give (#34). Content-hashed names: `prl upload-file --prefix site/video`. -->
-      <source src="https://cdn.privateer-reimagined.com/site/video/concourses-960-127794257a.webm" type="video/webm" media="(max-width: 900px)">
-      <source src="https://cdn.privateer-reimagined.com/site/video/concourses-960-0ee95dd5c6.mp4" type="video/mp4" media="(max-width: 900px)">
-      <source src="https://cdn.privateer-reimagined.com/site/video/concourses-a704e9b34e.webm" type="video/webm">
-      <source src="https://cdn.privateer-reimagined.com/site/video/concourses-f42ccd1e50.mp4" type="video/mp4">
+    <!-- 1.0 in-game sizzle reel captured straight from the game engine (WebM + MP4 on R2 CDN). -->
+    <video class="hero-art" autoplay muted loop playsinline poster="/video/hero-1-0.webp"
+           width="1280" height="720" role="img" tabindex="-1"
+           aria-label="In-game montage of Privateer Reimagined 1.0: Broadsword 3D cockpit firing in a crimson ion storm, a 31-ship Confederation armada, the Galaxy bridge in an ice crystal field, a fleet escort arriving at Perry Naval Base, Centurion dogfighting in an emerald storm, and a live 3D landing pad.">
+      <source src="https://cdn.privateer-reimagined.com/site/video/hero-1-0-960-1696cdce8d.webm" type="video/webm" media="(max-width: 900px)">
+      <source src="https://cdn.privateer-reimagined.com/site/video/hero-1-0-960-6e3e453a05.mp4" type="video/mp4" media="(max-width: 900px)">
+      <source src="https://cdn.privateer-reimagined.com/site/video/hero-1-0-ae8ac32b30.webm" type="video/webm">
+      <source src="https://cdn.privateer-reimagined.com/site/video/hero-1-0-ce860ffa5c.mp4" type="video/mp4">
     </video>
-    <input type="checkbox" id="motion" class="motion-toggle">
-    <label for="motion" class="motion-label"><span class="motion-stop">Stop animation</span><span class="motion-play">Play animation</span></label>
     <div class="hero-copy">
+      <p class="release-kicker">Release 1.0 &middot; Complete Gemini Campaign</p>
       <h1 class="lockup"><span>Privateer</span> <span>Reimagined</span></h1>
-      <p class="tagline">Trade, fight and smuggle your way across the Gemini Sector. A from-scratch
-        reimagining of Origin's 1993 classic, free for anyone who owns the original.</p>
+      <p class="tagline">Trade, fight and smuggle across all 70 systems of the Gemini Sector. A
+        from-scratch 1.0 reimagining of Origin's 1993 classic — complete campaign, eight 3D
+        cockpits, volumetric storms, voiced talking portraits, VR and Steam Deck — free for anyone
+        who owns the original.</p>
       <div class="get">
         <a class="button" data-platform="windows" href="https://cdn.privateer-reimagined.com/launcher/PrivateerReimagined-Setup-0.3.7-x64.exe">Download for Windows</a>
         <a class="button" data-platform="mac" href="https://cdn.privateer-reimagined.com/launcher/PrivateerReimagined-0.3.7-macos-arm64.dmg">Download for Mac</a>
         <a class="button" data-platform="linux" href="https://cdn.privateer-reimagined.com/launcher/PrivateerReimagined-0.3.7-linux-x86_64.AppImage">Download for Linux</a>
         <a class="button" data-platform="linux_arm64" href="https://cdn.privateer-reimagined.com/launcher/PrivateerReimagined-0.3.7-linux-arm64.AppImage">Linux ARM64</a>
-        <p class="get-note">Version 0.3.7 for Windows 10 and 11, Macs with Apple silicon, and Linux on
-          x86_64 (including the Steam Deck) or ARM64.
+        <p class="get-note">Launcher Version 0.3.7 for Windows 10 and 11, Macs with Apple silicon,
+          and Linux on x86_64 (including the Steam Deck) or ARM64 — installs Game 1.0.0.
           <a href="#install">What to expect when installing</a>. Questions?
           <a href="https://discord.gg/9Vhm4tdymY">Join the Discord</a>.</p>
       </div>
@@ -46,35 +47,245 @@
   </header>
 
   <main>
+    <section class="showcase" aria-labelledby="cockpit-title">
+      <div class="intro">
+        <h2 id="cockpit-title">Eight 3D cockpits. Living volumetric space.</h2>
+        <p>Fly from full 3D cockpits for the Tarsus, Talon, Orion, Galaxy, Centurion, Broadsword,
+          Demon and Stiletto — complete with live instruments, moving flight yokes, visible guns and
+          continuous free look. Dive into volumetric ion and radiation storms, full-system asteroid
+          belts, glowing ice crystal fields and hidden shipwrecks holding rare upgrades.</p>
+      </div>
+
+      <figure>
+        <div class="vid-box">
+          <video autoplay muted loop playsinline preload="metadata" poster="/video/cockpit-broadsword.webp"
+                 width="1080" height="608"
+                 aria-label="In-game video from the Broadsword 3D cockpit firing its three mounted guns inside Delta Prime's crimson ion storm.">
+            <source src="https://cdn.privateer-reimagined.com/site/video/cockpit-broadsword-ea1d857397.webm" type="video/webm">
+            <source src="https://cdn.privateer-reimagined.com/site/video/cockpit-broadsword-526cff40d7.mp4" type="video/mp4">
+          </video>
+          <img class="vid-poster" src="/video/cockpit-broadsword.webp" width="1080" height="608" loading="lazy"
+               alt="Broadsword 3D cockpit firing inside Delta Prime's crimson ion storm.">
+        </div>
+        <figcaption><b>Broadsword 3D Cockpit</b> Firing fitted Plasma Cannons through Delta Prime's Steltek Crimson Shroud ion storm</figcaption>
+      </figure>
+
+      <div class="pair">
+        <figure>
+          <div class="vid-box">
+            <video autoplay muted loop playsinline preload="metadata" poster="/video/cockpit-centurion.webp"
+                   width="1080" height="608"
+                   aria-label="In-game video from the gunmetal Centurion 3D cockpit banking and firing Tachyon Cannons inside CMF-A's emerald Border Squall ion storm.">
+              <source src="https://cdn.privateer-reimagined.com/site/video/cockpit-centurion-a9d83150a3.webm" type="video/webm">
+              <source src="https://cdn.privateer-reimagined.com/site/video/cockpit-centurion-b925a83620.mp4" type="video/mp4">
+            </video>
+            <img class="vid-poster" src="/video/cockpit-centurion.webp" width="1080" height="608" loading="lazy"
+                 alt="Centurion 3D cockpit banking inside CMF-A's green ion storm.">
+          </div>
+          <figcaption><b>Centurion</b> Live radar and Tachyon fire inside CMF-A's Border Squall</figcaption>
+        </figure>
+        <figure>
+          <div class="vid-box">
+            <video autoplay muted loop playsinline preload="metadata" poster="/video/cockpit-galaxy-ice.webp"
+                   width="1080" height="608"
+                   aria-label="In-game video from the Galaxy 3D bridge showing its animated twin-grip yoke banking through glowing emerald ice crystals in Nitir.">
+              <source src="https://cdn.privateer-reimagined.com/site/video/cockpit-galaxy-ice-c266fb3e15.webm" type="video/webm">
+              <source src="https://cdn.privateer-reimagined.com/site/video/cockpit-galaxy-ice-7aceb6996e.mp4" type="video/mp4">
+            </video>
+            <img class="vid-poster" src="/video/cockpit-galaxy-ice.webp" width="1080" height="608" loading="lazy"
+                 alt="Galaxy 3D bridge drifting through Nitir's glowing ice crystal field.">
+          </div>
+          <figcaption><b>Galaxy Bridge</b> Animated flight yoke banking through Nitir's ice crystal field</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="campaign" aria-labelledby="story-title">
+      <div class="intro">
+        <h2 id="story-title">The complete 1993 campaign, retold</h2>
+        <p>Play the entire Privateer story from your first run out of Troy to Admiral Terrell's
+          final Confederation armada ambush and voiced ending credits — with brand-new fleet
+          cutscenes, animated talking portraits, original voices, and hidden Steltek tech to
+          uncover in the frontier.</p>
+      </div>
+
+      <figure>
+        <div class="vid-box">
+          <video autoplay muted loop playsinline preload="metadata" poster="/video/armada-finale.webp"
+                 width="1080" height="462"
+                 aria-label="In-game cutscene showing a 31-ship Confederation V-armada led by Dreadnought TCS Vigilant assembling over an asteroid belt at Blockade Point Tango.">
+            <source src="https://cdn.privateer-reimagined.com/site/video/armada-finale-59ab917897.webm" type="video/webm">
+            <source src="https://cdn.privateer-reimagined.com/site/video/armada-finale-8b9be89f03.mp4" type="video/mp4">
+          </video>
+          <img class="vid-poster" src="/video/armada-finale.webp" width="1080" height="462" loading="lazy"
+               alt="Confederation armada assembling at Blockade Point Tango.">
+        </div>
+        <figcaption><b>Blockade Point Tango</b> A 31-ship Confederation armada assembling for Admiral Terrell's finale</figcaption>
+      </figure>
+
+      <div class="trio">
+        <figure>
+          <div class="vid-box">
+            <video autoplay muted loop playsinline preload="metadata" poster="/video/perry-escort.webp"
+                   width="1080" height="512"
+                   aria-label="In-game cutscene showing TCS Vigilant and an honor guard escorting the player back to 3D Perry Naval Base with Commodore Reissman talking on comms.">
+              <source src="https://cdn.privateer-reimagined.com/site/video/perry-escort-8743382229.webm" type="video/webm">
+              <source src="https://cdn.privateer-reimagined.com/site/video/perry-escort-3db5eb9a57.mp4" type="video/mp4">
+            </video>
+            <img class="vid-poster" src="/video/perry-escort.webp" width="1080" height="512" loading="lazy"
+                 alt="Confederation battle group escorting the player home to Perry Naval Base.">
+          </div>
+          <figcaption><b>Escort to Perry</b> Battle group Vigilant bringing you home to 3D Perry Naval Base</figcaption>
+        </figure>
+        <figure>
+          <div class="vid-box">
+            <video autoplay muted loop playsinline preload="metadata" poster="/video/kilrathi-fleet.webp"
+                   width="1080" height="512"
+                   aria-label="In-game cutscene over Mah'Rahn showing a Kilrathi Ralatha destroyer, a Centurion, and the animated Kilrathi Fleet Commander portrait.">
+              <source src="https://cdn.privateer-reimagined.com/site/video/kilrathi-fleet-e95207c85b.webm" type="video/webm">
+              <source src="https://cdn.privateer-reimagined.com/site/video/kilrathi-fleet-a07ac3e611.mp4" type="video/mp4">
+            </video>
+            <img class="vid-poster" src="/video/kilrathi-fleet.webp" width="1080" height="512" loading="lazy"
+                 alt="Kilrathi Ralatha destroyer and Fleet Commander over Mah'Rahn.">
+          </div>
+          <figcaption><b>Mah'Rahn Ambush</b> Luring the Steltek Drone straight into a Kilrathi battle fleet</figcaption>
+        </figure>
+        <figure>
+          <div class="vid-box">
+            <video autoplay muted loop playsinline preload="metadata" poster="/video/steltek-envoy.webp"
+                   width="1080" height="512"
+                   aria-label="In-game cutscene showing a glowing emerald Steltek Scout above a spiral galaxy with the animated Steltek Envoy CRT portrait.">
+              <source src="https://cdn.privateer-reimagined.com/site/video/steltek-envoy-313f1e7138.webm" type="video/webm">
+              <source src="https://cdn.privateer-reimagined.com/site/video/steltek-envoy-39e275aa69.mp4" type="video/mp4">
+            </video>
+            <img class="vid-poster" src="/video/steltek-envoy.webp" width="1080" height="512" loading="lazy"
+                 alt="Steltek Scout and animated Steltek Envoy CRT portrait.">
+          </div>
+          <figcaption><b>The Steltek Envoy</b> Original 1993 alien voice with an animated CRT energy visage</figcaption>
+        </figure>
+      </div>
+
+      <div class="story-split">
+        <div class="story-reels">
+          <figure>
+            <div class="vid-box">
+              <video autoplay muted loop playsinline preload="metadata" poster="/video/bar-fixer-talk.webp"
+                     width="960" height="642"
+                     aria-label="In-game video of Ernesto Sandoval speaking with an animated talking portrait over the bustling New Detroit bar.">
+                <source src="https://cdn.privateer-reimagined.com/site/video/bar-fixer-talk-70d85d7c71.webm" type="video/webm">
+                <source src="https://cdn.privateer-reimagined.com/site/video/bar-fixer-talk-bce99e2ecb.mp4" type="video/mp4">
+              </video>
+              <img class="vid-poster" src="/video/bar-fixer-talk.webp" width="960" height="642" loading="lazy"
+                   alt="Ernesto Sandoval talking in the New Detroit bar.">
+            </div>
+            <figcaption><b>Talking Portraits &amp; Live Bars</b> Animated patrons, bartenders, and expressive lip-synced fixer conversations</figcaption>
+          </figure>
+          <figure>
+            <div class="vid-box">
+              <video autoplay muted loop playsinline preload="metadata" poster="/video/terrell-office.webp"
+                     width="960" height="642"
+                     aria-label="In-game video of Admiral Terrell animated at his desk in Perry Naval Base next to a glowing tactical display.">
+                <source src="https://cdn.privateer-reimagined.com/site/video/terrell-office-ba2586c41c.webm" type="video/webm">
+                <source src="https://cdn.privateer-reimagined.com/site/video/terrell-office-53cc425578.mp4" type="video/mp4">
+              </video>
+              <img class="vid-poster" src="/video/terrell-office.webp" width="960" height="642" loading="lazy"
+                   alt="Admiral Terrell animated at his desk in Perry Naval Base.">
+            </div>
+            <figcaption><b>Admiral Terrell's Office</b> Redrawn from the 1993 original with live ambient animation at Perry Naval Base</figcaption>
+          </figure>
+        </div>
+
+        <div class="cast">
+          <figure><img src="/img/grayson-400.webp" width="400" height="500" loading="lazy"
+               alt="Portrait of Grayson Burrows in a worn leather flight jacket."><figcaption>Grayson Burrows<span>Privateer</span></figcaption></figure>
+          <figure><img src="/img/terrell-400.webp" width="400" height="500" loading="lazy"
+               alt="Portrait of Admiral Terrell in Confederation dress uniform."><figcaption>Admiral Terrell<span>Perry Naval Base</span></figcaption></figure>
+          <figure><img src="/img/tayla-400.webp" width="400" height="500" loading="lazy"
+               alt="Portrait of Tayla, a red-haired pirate pilot in a leather jacket."><figcaption>Tayla<span>Pentonville</span></figcaption></figure>
+          <figure><img src="/img/reissman-400.webp" width="400" height="500" loading="lazy"
+               alt="Portrait of Commodore Reissman on the bridge of TCS Vigilant."><figcaption>Commodore Reissman<span>TCS Vigilant</span></figcaption></figure>
+          <figure><img src="/img/masterson-400.webp" width="400" height="500" loading="lazy"
+               alt="Portrait of Dr. Masterson in Oxford's library."><figcaption>Dr. Masterson<span>Oxford University</span></figcaption></figure>
+          <figure><img src="/img/steltek-envoy-400.webp" width="400" height="500" loading="lazy"
+               alt="Green CRT energy visage of the Steltek Envoy."><figcaption>Steltek Envoy<span>Ancient Scout</span></figcaption></figure>
+          <figure><img src="/img/miggs-400.webp" width="400" height="500" loading="lazy"
+               alt="Portrait of Miggs in a dark suit."><figcaption>Miggs<span>New Constantinople</span></figcaption></figure>
+          <figure><img src="/img/lynch-400.webp" width="400" height="500" loading="lazy"
+               alt="Portrait of Roman Lynch in a black suit."><figcaption>Roman Lynch<span>New Detroit</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
     <section class="ports" aria-labelledby="ports-title">
       <div class="intro">
-        <h2 id="ports-title">The Gemini Sector, repainted</h2>
-        <p>Every concourse, bar and trading floor has been repainted at modern resolution, so the
-          places you land between jumps feel lived in again.</p>
+        <h2 id="ports-title">Every port, rebuilt in living detail</h2>
+        <p>Touch down on live 3D landing pads with your own ship parked on the deck, walk repainted
+          animated concourses across every base archetype, outfit weapons on a 3D Equipment Bay
+          service pad, compare hulls at the Ship Dealer, and browse 1993-style Mission Computers and
+          guild terminals.</p>
       </div>
-      <figure class="port port-main">
-        <img src="/img/pirate-base-1200.webp" srcset="/img/pirate-base-720.webp 720w, /img/pirate-base-1200.webp 1200w"
-             sizes="(min-width: 860px) 62vw, 100vw" width="1200" height="800" loading="lazy"
-             alt="A pirate base tunnel carved through rock, lit by lamps along a metal walkway.">
-        <figcaption>A pirate base, cut into an asteroid</figcaption>
-      </figure>
-      <figure class="port">
-        <img src="/img/navy-deck-720.webp" width="720" height="480" loading="lazy"
-             alt="A naval base concourse with a tall window onto open space.">
-        <figcaption>The navy's observation deck</figcaption>
-      </figure>
-      <figure class="port">
-        <img src="/img/oxford-library-720.webp" width="720" height="480" loading="lazy"
-             alt="A vaulted library at Oxford, shelves rising into the dark under a stained-glass window.">
-        <figcaption>Oxford's library</figcaption>
-      </figure>
+
+      <div class="pair pair-cover">
+        <figure>
+          <div class="vid-box">
+            <video autoplay muted loop playsinline preload="metadata" poster="/video/landing-pad-3d.webp"
+                   width="960" height="758"
+                   aria-label="In-game video of a live 3D landing pad at Perry Naval Base with the player's Centurion parked on the deck.">
+              <source src="https://cdn.privateer-reimagined.com/site/video/landing-pad-3d-83789be3c3.webm" type="video/webm">
+              <source src="https://cdn.privateer-reimagined.com/site/video/landing-pad-3d-6844aef941.mp4" type="video/mp4">
+            </video>
+            <img class="vid-poster" src="/video/landing-pad-3d.webp" width="960" height="758" loading="lazy"
+                 alt="Live 3D landing pad at Perry Naval Base with a Centurion parked on deck.">
+          </div>
+          <figcaption><b>Live 3D Landing Pads</b> Your actual ship — complete with fitted weapons — parked on every base's deck</figcaption>
+        </figure>
+        <figure>
+          <div class="vid-box">
+            <video autoplay muted loop playsinline preload="metadata" poster="/video/concourses.webp"
+                   width="1536" height="1024"
+                   aria-label="Animated reel of repainted base concourses across naval, pirate, agricultural, Oxford, mining, pleasure and refinery stations.">
+              <source src="https://cdn.privateer-reimagined.com/site/video/concourses-960-127794257a.webm" type="video/webm" media="(max-width: 900px)">
+              <source src="https://cdn.privateer-reimagined.com/site/video/concourses-960-0ee95dd5c6.mp4" type="video/mp4" media="(max-width: 900px)">
+              <source src="https://cdn.privateer-reimagined.com/site/video/concourses-a704e9b34e.webm" type="video/webm">
+              <source src="https://cdn.privateer-reimagined.com/site/video/concourses-f42ccd1e50.mp4" type="video/mp4">
+            </video>
+            <img class="vid-poster" src="/video/concourses.webp" width="1536" height="1024" loading="lazy"
+                 alt="Repainted animated base concourses across Gemini.">
+          </div>
+          <figcaption><b>Animated Concourses</b> Every naval, pirate, agricultural, Oxford, mining, pleasure and refinery port brought to life</figcaption>
+        </figure>
+      </div>
+
+      <div class="ui-grid">
+        <figure>
+          <img src="/img/equipment-bay-1280.webp" width="1280" height="720" loading="lazy"
+               alt="3D Equipment Bay showing a Centurion on a rotating service pad with fitted Mass Drivers, Tachyon, Particle and Ionic Pulse guns.">
+          <figcaption><b>3D Equipment Bay</b> Rotating service pad showing every gun and launcher mounted on your hull</figcaption>
+        </figure>
+        <figure>
+          <img src="/img/ship-dealer-1080.webp" width="1080" height="722" loading="lazy"
+               alt="3D Ship Dealer showroom displaying a Stiletto, Broadsword and Galaxy on the hangar floor.">
+          <figcaption><b>Ship Dealer Showroom</b> Different hulls on display at every base with full stat comparisons</figcaption>
+        </figure>
+        <figure>
+          <img src="/img/commodity-exchange-1280.webp" width="1280" height="720" loading="lazy"
+               alt="Commodity Exchange at New Detroit with sortable cargo listings and 3D commodity artwork.">
+          <figcaption><b>Commodity Exchange</b> Illustrated artwork for all 54 commodities, profit tracking, and Buy Max / Sell All</figcaption>
+        </figure>
+        <figure>
+          <img src="/img/mission-computer-1080.webp" width="1080" height="722" loading="lazy"
+               alt="1993-style diegetic Mission Computer screen with green CRT display and glowing red palm scanner.">
+          <figcaption><b>1993-Style Terminals</b> Diegetic Mission Computer, Mercenaries' Guild, and Merchants' Guild consoles</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="flight" aria-labelledby="flight-title">
       <div class="intro">
-        <h2 id="flight-title">Fly any ship you see</h2>
-        <p>Every ship in the Gemini Sector is one you can fly, from a merchant's Tarsus to a
-          Kilrathi capital ship, each rebuilt as a new 3D model. Every shot here was staged in the game.</p>
+        <h2 id="flight-title">34 ships rebuilt in 3D — fly any one you see</h2>
+        <p>Every hull in the Gemini Sector has been rebuilt as a high-resolution 3D model with
+          painted metal surfaces, tracking turrets, barrel-aligned weapon fire, multi-lock missile
+          volleys and Proton Torpedo starbursts. Every frame here was staged live in the game.</p>
       </div>
       <figure class="shot shot-wide">
         <img src="/img/standoff-1600.webp"
@@ -137,28 +348,33 @@
       </div>
     </section>
 
-    <section class="story" aria-labelledby="story-title">
-      <div class="story-copy">
-        <h2 id="story-title">The story you remember, retold</h2>
-        <p>The original campaign is back, with new cinematics and a cast you can actually see. Haul
-          cargo, take mercenary contracts, hunt bounties, or follow the trail of a strange alien
-          artifact. The bars are busy again, and someone always has a job for you.</p>
-        <figure class="bar">
-          <img src="/img/mining-bar-1200.webp" srcset="/img/mining-bar-720.webp 720w, /img/mining-bar-1200.webp 1200w"
-               sizes="(min-width: 860px) 40vw, 100vw" width="1200" height="800" loading="lazy"
-               alt="Patrons drinking in a mining base bar, a bartender leaning on the counter.">
-          <figcaption>A mining base bar</figcaption>
-        </figure>
+    <section class="pillars" aria-labelledby="pillars-title">
+      <div class="intro">
+        <h2 id="pillars-title">Built for how you fly today</h2>
+        <p>Whether you play at a desk with a flight stick, seated in a VR headset, or curled up on
+          a Steam Deck, Privateer Reimagined 1.0 runs natively with zero emulators.</p>
       </div>
-      <div class="cast">
-        <figure><img src="/img/grayson-400.webp" width="400" height="500" loading="lazy"
-             alt="Portrait of Grayson, a rugged pilot in a worn leather flight jacket."><figcaption>Grayson</figcaption></figure>
-        <figure><img src="/img/tayla-400.webp" width="400" height="500" loading="lazy"
-             alt="Portrait of Tayla, a red-haired pilot in a leather jacket."><figcaption>Tayla</figcaption></figure>
-        <figure><img src="/img/miggs-400.webp" width="400" height="500" loading="lazy"
-             alt="Portrait of Miggs, a heavyset bald man in a dark suit."><figcaption>Miggs</figcaption></figure>
-        <figure><img src="/img/lynch-400.webp" width="400" height="500" loading="lazy"
-             alt="Portrait of Lynch, a grey-haired man in a black suit."><figcaption>Lynch</figcaption></figure>
+      <div class="pillar-grid">
+        <article class="pillar">
+          <h3>Native OpenXR VR</h3>
+          <p>Automatic headset detection and 6-DoF cockpit head tracking on Windows, with tunable
+            seat position and 2D menu depth.</p>
+        </article>
+        <article class="pillar">
+          <h3>Steam Deck, HOTAS &amp; Pads</h3>
+          <p>Native Linux x86_64 and ARM64 builds, Steam Deck defaults, full controller rebinding,
+            and raw HID joystick support on Windows.</p>
+        </article>
+        <article class="pillar">
+          <h3>Living Gemini Sector</h3>
+          <p>70 systems with merchant convoys, docking queues, faction patrols, in-flight hardpoint
+            swapping, hidden wrecks and a time-slowing Steltek artifact.</p>
+        </article>
+        <article class="pillar">
+          <h3>Righteous Fire Next</h3>
+          <p>Version 1.0 completes the full original Privateer campaign from start to credits — with
+            the <em>Righteous Fire</em> expansion missions coming next.</p>
+        </article>
       </div>
     </section>
 
@@ -197,8 +413,8 @@
         </li>
         <li>
           <h3>Install and play</h3>
-          <p>The first install downloads about 3.4 GB. After that, updates fetch only the files that
-            changed, check every byte, and never touch your saves.</p>
+          <p>The launcher installs Privateer Reimagined 1.0.0 and verifies every file. Future
+            updates fetch only the files that changed and never touch your saves.</p>
         </li>
       </ol>
       <aside class="needs" aria-labelledby="needs-title">
@@ -207,13 +423,21 @@
           <li><em>Wing Commander: Privateer</em> on GOG or Steam</li>
           <li>Windows 10 or 11, 64-bit, a Mac with Apple silicon, or Linux on x86_64 or ARM64
             (glibc 2.28 or newer), such as SteamOS on the Steam Deck</li>
-          <li>About 4 GB of free space</li>
+          <li>About 5 GB of free space</li>
         </ul>
       </aside>
     </section>
 
     <section class="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Questions</h2>
+      <details>
+        <summary>What's included in 1.0?</summary>
+        <p>The entire original <em>Wing Commander: Privateer</em> campaign from start to ending
+          credits, all 70 Gemini Sector systems, 34 rebuilt 3D ships, eight full 3D cockpits,
+          volumetric nebulae and storms, animated bases and talking portraits, OpenXR VR on Windows,
+          and native Steam Deck / Linux / macOS builds. <em>Righteous Fire</em> missions are coming
+          next.</p>
+      </details>
       <details>
         <summary>Why do I need the original game?</summary>
         <p>Privateer Reimagined builds on Origin's 1993 game, including its music and voices. Owning

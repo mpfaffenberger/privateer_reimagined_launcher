@@ -1,4 +1,4 @@
-/* Privateer Reimagined: "Concourse poster" (#28).
+/* Privateer Reimagined 1.0: "Concourse poster" (#28, #199).
    Palette sampled from the repainted New Detroit concourse; type pairs box-art display
    (Archivo, expanded) with manual-style body text (Source Serif 4). */
 
@@ -18,6 +18,7 @@
 :root {
   --night: #0f141b;     /* the painting's sky between towers */
   --slate: #1e232c;     /* wet concrete */
+  --slate-hi: #262d39;
   --bone: #ebe3d6;      /* body text */
   --stone: #a49585;     /* secondary text */
   --sodium: #c78449;    /* the windows' amber */
@@ -27,7 +28,7 @@
 
   --display: "Archivo Expanded", "Arial Black", sans-serif;
   --body: "Source Serif 4", Georgia, serif;
-  --measure: 36rem;
+  --measure: 38rem;
   --gutter: clamp(20px, 5vw, 64px);
   color-scheme: dark;
 }
@@ -43,7 +44,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-img { display: block; max-width: 100%; height: auto; }
+img, video { display: block; max-width: 100%; height: auto; }
 
 a { color: var(--sodium-lit); text-underline-offset: 0.18em; }
 a:hover { color: var(--bone); }
@@ -51,15 +52,51 @@ a:hover { color: var(--bone); }
 :focus-visible { outline: 3px solid var(--hangar); outline-offset: 3px; }
 
 h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; }
-h2 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); font-weight: 800; max-width: 18ch; }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); font-weight: 800; max-width: 20ch; }
 h3 { font-size: 1.05rem; font-weight: 700; }
 p { margin: 0.9em 0 0; }
 
-/* ---- Hero: the painting is the page --------------------------------------- */
+/* ---- Global no-JS motion toggle (#49, #199) --------------------------------
+   Checking #motion hides every looping <video> on the page and reveals its static
+   WebP poster instead. Kept at top of <body> so CSS :has() reaches every section. */
+.motion-toggle { position: fixed; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.motion-label {
+  position: fixed;
+  top: 16px;
+  right: var(--gutter);
+  z-index: 20;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgb(15 20 27 / 0.78);
+  border: 1px solid rgb(235 227 214 / 0.18);
+  backdrop-filter: blur(6px);
+  color: var(--bone);
+  font: 700 0.72rem/1 var(--display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.motion-label:hover { background: rgb(15 20 27 / 0.94); border-color: var(--sodium); }
+.motion-toggle:focus-visible + .motion-label { outline: 2px solid var(--hangar); outline-offset: 2px; }
+.motion-play,
+.motion-toggle:checked + .motion-label .motion-stop { display: none; }
+.motion-toggle:checked + .motion-label .motion-play { display: inline; }
+
+body:has(.motion-toggle:checked) video.hero-art { display: none; }
+body:has(.motion-toggle:checked) .hero { background: var(--night) url("/video/hero-1-0.webp") 50% 42% / cover no-repeat; }
+body:has(.motion-toggle:checked) .vid-box video { display: none; }
+body:has(.motion-toggle:checked) .vid-box .vid-poster { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(:has(.motion-toggle:checked)) .vid-box video { display: none; }
+  body:not(:has(.motion-toggle:checked)) .vid-box .vid-poster { display: block; }
+}
+
+/* ---- Hero: 1.0 launch sizzle reel ----------------------------------------- */
 
 .hero {
   position: relative;
-  min-height: clamp(34rem, 100svh, 64rem);   /* full screen, but not on tall portrait monitors */
+  min-height: clamp(36rem, 100svh, 64rem);   /* full screen, but not on tall portrait monitors */
   display: grid;
   align-items: end;
   isolation: isolate;
@@ -72,64 +109,47 @@ p { margin: 0.9em 0 0; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 40%;
+  object-position: 50% 42%;
   z-index: -2;
 }
 
-/* The reel plays for everyone (#49: it's gentle, crossfades and walkers, and Mike wants it
-   seen); anyone can stop it. No JS on the site, so the stop control is a checkbox + label:
-   checked hides the video and shows the poster (= the reel's first frame) instead. The poster
-   only downloads when the box is ticked. */
-.motion-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
-.motion-label {
-  position: absolute;
-  top: 16px;
-  right: var(--gutter);
-  z-index: 1;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgb(15 20 27 / 0.72);
-  color: var(--bone);
-  font: 700 0.72rem/1 var(--display);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.motion-label:hover { background: rgb(15 20 27 / 0.9); }
-.motion-toggle:focus-visible + .motion-label { outline: 2px solid var(--hangar); outline-offset: 2px; }
-.motion-play,
-.motion-toggle:checked + .motion-label .motion-stop { display: none; }
-.motion-toggle:checked + .motion-label .motion-play { display: inline; }
-.hero:has(.motion-toggle:checked) video.hero-art { display: none; }
-.hero:has(.motion-toggle:checked) { background: var(--night) url("/video/concourses.webp") 50% 40% / cover no-repeat; }
-
-/* Scrim: dark only where the type sits (bottom-left), so the reflections on the wet floor,
-   the stairs and the hangar glass keep their light. The last strip fades into the page. */
+/* Scrim: dark where the type sits (bottom-left) and gentle fade into the page floor. */
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse 85% 70% at 24% 90%, rgb(15 20 27 / 0.9) 0%, rgb(15 20 27 / 0.7) 45%, rgb(15 20 27 / 0) 78%),
-    linear-gradient(to top, var(--night) 0%, rgb(15 20 27 / 0) 16%);
+    radial-gradient(ellipse 88% 72% at 24% 88%, rgb(15 20 27 / 0.92) 0%, rgb(15 20 27 / 0.72) 48%, rgb(15 20 27 / 0.14) 80%),
+    linear-gradient(to top, var(--night) 0%, rgb(15 20 27 / 0) 20%);
 }
-/* The reel's rooms vary a lot in brightness (the naval deck's floor is lit), so the scrim is
-   sized for the brightest. On narrow screens the copy spans the width: darken bottom-up. */
 @media (max-width: 700px) {
   .hero::after {
-    background: linear-gradient(to top, var(--night) 0%, rgb(15 20 27 / 0.88) 35%,
-                                rgb(15 20 27 / 0.6) 55%, rgb(15 20 27 / 0) 75%);
+    background: linear-gradient(to top, var(--night) 0%, rgb(15 20 27 / 0.9) 38%,
+                                rgb(15 20 27 / 0.65) 58%, rgb(15 20 27 / 0.12) 82%);
   }
 }
 
 .hero-copy {
-  padding: 0 var(--gutter) clamp(40px, 9vh, 96px);
+  padding: 88px var(--gutter) clamp(40px, 9vh, 96px);
   max-width: 1200px;
 }
 
-/* The one loud thing on the page: a box-art title lockup. Both lines are set to the same
-   width, the way 90s game boxes stacked a title. */
+.release-kicker {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 5px 12px;
+  border-radius: 3px;
+  background: rgb(199 132 73 / 0.18);
+  border: 1px solid rgb(234 192 134 / 0.45);
+  color: var(--sodium-lit);
+  font: 800 0.78rem/1.1 var(--display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.6);
+}
+
+/* Box-art title lockup: both lines set to the same visual width. */
 .lockup {
   font-family: var(--display);
   font-weight: 900;
@@ -137,8 +157,6 @@ p { margin: 0.9em 0 0; }
   line-height: 0.86;
   letter-spacing: -0.01em;
   margin: 0;
-  /* PRIVATEER is ~7.3em wide in this face: size it to the space between the gutters so the
-     lockup fits any screen, up to 8.5rem. */
   font-size: min(8.5rem, calc((100vw - 2 * var(--gutter)) / 7.6));
   color: var(--bone);
   text-shadow: 0 0.035em 0 rgb(0 0 0 / 0.55), 0 0.1em 0.5em rgb(0 0 0 / 0.45);
@@ -150,24 +168,24 @@ p { margin: 0.9em 0 0; }
   max-width: var(--measure);
   font-size: clamp(1.1rem, 1.6vw, 1.3rem);
   margin-top: 1.1em;
-  text-shadow: 0 1px 12px rgb(0 0 0 / 0.6);
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.7);
 }
 
 .get {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 24px;
+  gap: 14px 18px;
   margin-top: 28px;
 }
 
 .button {
   font-family: var(--display);
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 0.98rem;
   color: var(--night);
   background: var(--sodium);
-  padding: 0.95em 1.5em;
+  padding: 0.92em 1.4em;
   border-radius: 3px;
   text-decoration: none;
   white-space: nowrap;
@@ -176,72 +194,113 @@ p { margin: 0.9em 0 0; }
 
 .get-note {
   margin: 0;
-  max-width: 24rem;
+  max-width: 28rem;
   font-size: 0.95rem;
   color: var(--stone);
-  text-shadow: 0 1px 10px rgb(0 0 0 / 0.8);   /* sits over floor reflections */
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.85);
 }
 
 /* ---- Sections -------------------------------------------------------------- */
 
 main { padding: 0 var(--gutter); max-width: 1280px; margin: 0 auto; }
-main > section { padding-block: clamp(64px, 11vw, 128px) 0; }
+main > section { padding-block: clamp(64px, 10vw, 120px) 0; }
 
 figure { margin: 0; }
 figcaption { font-size: 0.9rem; color: var(--stone); margin-top: 10px; }
+figcaption b { font-family: var(--display); font-weight: 700; color: var(--bone); margin-right: 0.35em; }
 
-/* Ports: one large painting, two smaller ones stacked beside it. */
-.ports {
-  display: grid;
-  gap: 28px 32px;
-  grid-template-columns: 1fr;
-}
 .intro p { max-width: var(--measure); }
+@media (min-width: 860px) {
+  .intro { display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px; align-items: end; }
+  .intro p { margin: 0; }
+}
+
+/* Video containers: crisp dark frame, poster fallback when motion is paused. */
+.vid-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--slate);
+  border: 1px solid rgb(235 227 214 / 0.08);
+}
+.vid-box video,
+.vid-box .vid-poster {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.vid-box .vid-poster { display: none; }
+
+.shot img,
+.ui-grid img,
+.pair img,
+.fleet img,
+.cast img {
+  border-radius: 3px;
+  border: 1px solid rgb(235 227 214 / 0.07);
+}
+
+/* ---- 3D Cockpits & Volumetric Space --------------------------------------- */
+.showcase { display: grid; gap: 26px; }
+
+.pair { display: grid; gap: 22px 18px; }
+@media (min-width: 860px) { .pair { grid-template-columns: 1fr 1fr; } }
+
+.trio { display: grid; gap: 22px 18px; }
+@media (min-width: 900px) { .trio { grid-template-columns: repeat(3, 1fr); } }
+
+/* Equal-height visual crop for matched-aspect pairs like Landing Pad + Concourses */
+.pair-cover .vid-box { aspect-ratio: 16 / 10; }
+.pair-cover .vid-box video,
+.pair-cover .vid-box .vid-poster { height: 100%; object-fit: cover; }
+
+/* ---- Campaign Story, Animated Cinematics & Cast --------------------------- */
+.campaign { display: grid; gap: 28px; }
+
+.story-split { display: grid; gap: 40px; margin-top: 12px; }
+.story-reels { display: grid; gap: 24px; align-content: start; }
+.cast { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; align-items: start; }
+.cast figure:nth-child(even) { margin-top: 14%; }
+.cast figcaption { font-family: var(--display); font-weight: 700; font-size: 0.9rem; color: var(--bone); margin-top: 8px; }
+.cast figcaption span { display: block; font-family: var(--body); font-weight: 400; font-size: 0.82rem; color: var(--stone); }
 
 @media (min-width: 860px) {
-  .ports {
-    grid-template-columns: 1.65fr 1fr;
-    grid-template-areas:
-      "intro intro"
-      "main a"
-      "main b";
-  }
-  .ports .intro { grid-area: intro; }
-  .intro { display: grid; grid-template-columns: 1.65fr 1fr; gap: 32px; align-items: end; }
-  .intro p { margin: 0; }
-  .port-main { grid-area: main; }
-  .port-main img { height: 100%; object-fit: cover; }
-  .port-main { display: grid; grid-template-rows: 1fr auto; }
+  .story-split { grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: start; }
+}
+@media (min-width: 1120px) {
+  .cast { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* The fleet: one wide set piece, then every ship like a hangar roster. 17 ships with the
-   first (the Tarsus, where every career starts) at 2x2 make 20 cells: exactly 10 rows of
-   two or 5 rows of four, so no ship is ever left alone on a row. */
+/* ---- Bases, 3D Pads & UI Terminals ---------------------------------------- */
+.ports { display: grid; gap: 28px; }
+.ui-grid { display: grid; gap: 22px 18px; }
+@media (min-width: 860px) { .ui-grid { grid-template-columns: 1fr 1fr; } }
+.ui-grid img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+
+/* ---- Fleet Roster --------------------------------------------------------- */
 .flight { display: grid; gap: 28px; }
 .fleet { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 16px; align-items: start; }
 .fleet figure:first-child { grid-column: span 2; grid-row: span 2; }
 @media (min-width: 1000px) { .fleet { grid-template-columns: repeat(4, 1fr); } }
 .fleet figcaption { margin-top: 8px; }
-.fleet figcaption b { font-family: var(--display); font-weight: 700; color: var(--bone); margin-right: 0.4em; }
-/* Two more set pieces after the roster, side by side once there's room. */
-.pair { display: grid; gap: 22px 16px; }
-@media (min-width: 860px) { .pair { grid-template-columns: 1fr 1fr; } }
 
-/* Story: words and a bar scene on the left, the cast on the right, every other face
-   dropped lower, like stills pinned to a board. */
-.story { display: grid; gap: 40px; }
-.story-copy p { max-width: var(--measure); }
-.bar { margin-top: 32px; }
-.cast { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; align-items: start; }
-.cast figure:nth-child(even) { margin-top: 18%; }
-.cast figcaption { font-family: var(--display); font-weight: 700; font-size: 0.95rem; color: var(--bone); }
+/* ---- 1.0 Pillars (VR, Steam Deck, Living Space, Righteous Fire) ----------- */
+.pillars { display: grid; gap: 24px; }
+.pillar-grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .pillar-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1080px) { .pillar-grid { grid-template-columns: repeat(4, 1fr); } }
 
-@media (min-width: 860px) {
-  .story { grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: start; }
-  .cast { padding-top: 12px; }
+.pillar {
+  background: var(--slate);
+  border: 1px solid rgb(235 227 214 / 0.08);
+  border-top: 2px solid var(--sodium);
+  border-radius: 3px;
+  padding: 22px 24px;
 }
+.pillar h3 { color: var(--bone); font-size: 1rem; }
+.pillar p { color: var(--stone); font-size: 0.95rem; margin-top: 0.65em; line-height: 1.55; }
 
-/* Install: a real sequence, so it's numbered. */
+/* ---- Install -------------------------------------------------------------- */
 .install { display: grid; gap: 36px; }
 .install h2 { max-width: none; }
 
@@ -277,6 +336,7 @@ figcaption { font-size: 0.9rem; color: var(--stone); margin-top: 10px; }
 
 .needs {
   background: var(--slate);
+  border: 1px solid rgb(235 227 214 / 0.08);
   padding: 28px 30px;
   border-radius: 3px;
   align-self: start;
@@ -290,7 +350,7 @@ figcaption { font-size: 0.9rem; color: var(--stone); margin-top: 10px; }
   .install h2 { grid-column: 1 / -1; }
 }
 
-/* FAQ */
+/* ---- FAQ ------------------------------------------------------------------ */
 .faq { max-width: 48rem; }
 .faq h2 { margin-bottom: 18px; }
 details { border-top: 1px solid rgb(235 227 214 / 0.12); padding: 16px 0; }
